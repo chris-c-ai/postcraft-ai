@@ -1,0 +1,14 @@
+{
+  "name": "postcraft-ai",
+  "version": "2.0.0",
+  "description": "AI Social Media Post Generator SaaS — Full Stack",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build step'"
+  },
+  "dependencies": {
+    "stripe": "^14.0.0",
+    "@supabase/supabase-js": "^2.39.0",
+    "resend": "^2.1.0"
+  }
+}
