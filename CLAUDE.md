@@ -8,6 +8,8 @@ Maakt van een losse notitie posts voor LinkedIn, Instagram, Facebook en X. Abonn
 - `supabase/migrations/`: database. Supabase-project `postcraft-ai` (`vhmbmburczpfkhnjmvhr`, Frankfurt).
 
 ## Werkregels
+- Een wijziging op `main` gaat automatisch online via Netlify (project `postcraftai-app`, https://postcraftai-app.netlify.app). Upload niets rechtstreeks.
+- `.env.production` bevat enkel publieke gegevens.
 - Codenamen in het Nederlands. Elke tekst op het scherm in de drie talen.
 - Nieuwe databasewijziging = nieuwe migratie. Pas nooit een migratie aan die al live staat. Elke nieuwe tabel krijgt RLS.
 - De browser mag plan, verbruik en teksten enkel lezen. Schrijven gebeurt in de functies. Zo kan niemand zichzelf een betaald plan geven.
