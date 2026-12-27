@@ -1,0 +1,3 @@
+# Stripe roept de webhook aan zonder login; de functie controleert zelf de handtekening.
+[functions.pc-stripe-webhook]
+verify_jwt = false

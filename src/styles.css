@@ -1,0 +1,106 @@
+:root {
+  --inkt: #1d2340; --zacht: #59607d; --papier: #f3f6fb; --wit: #fff; --lijn: #d3daea;
+  --briefje: #ffdf5a; --briefje-rand: #d9b526; --blauw: #2f4be0; --rood: #a8221c;
+  font: 400 1.0625rem/1.55 "Familjen Grotesk Variable", system-ui, sans-serif; color: var(--inkt); background: var(--papier);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+h1, h2 { font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.75rem; } h3 { font-size: 1.1rem; }
+ul { list-style: none; }
+a { color: var(--blauw); }
+.klein { font-size: .9rem; color: var(--zacht); }
+:focus-visible { outline: 3px solid var(--blauw); outline-offset: 2px; }
+
+button, .knop, .tweede { font: inherit; font-weight: 600; min-height: 44px; padding: .55rem 1.1rem; border: 2px solid var(--inkt); border-radius: 6px; background: var(--inkt); color: var(--wit); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+button:hover, .knop:hover { background: #323b69; }
+button:disabled { opacity: .55; cursor: default; }
+.tweede, button.tweede { background: transparent; color: var(--inkt); }
+.tweede:hover, button.tweede:hover { background: rgb(29 35 64 / .08); }
+.stil, button.stil { background: none; border-color: transparent; color: var(--inkt); padding: .4rem .5rem; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+button.gevaar { color: var(--rood); font-weight: 700; }
+input, select, textarea { font: inherit; color: inherit; width: 100%; min-height: 44px; padding: .5rem .7rem; background: var(--wit); border: 1.5px solid #8890ad; border-radius: 6px; }
+::placeholder { color: #6b7190; opacity: 1; }
+.fout { color: var(--rood); font-weight: 600; }
+
+.kop { display: flex; align-items: center; gap: .25rem 1.5rem; padding: .6rem clamp(1rem, 4vw, 3rem); background: var(--wit); border-bottom: 1px solid var(--lijn); }
+.merk { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.15rem; color: inherit; text-decoration: none; min-height: 44px; white-space: nowrap; }
+.kop nav { display: flex; gap: .25rem; }
+.kop nav a { color: inherit; text-decoration: none; padding: .55rem .7rem; border-bottom: 3px solid transparent; }
+.kop nav a.active { border-color: var(--briefje-rand); font-weight: 600; }
+.kop-rechts { margin-left: auto; display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.taalkeuze { width: auto; border-color: transparent; }
+main { padding: clamp(1.25rem, 4vw, 3rem); }
+
+/* Het gele briefje is overal waar de gebruiker zelf iets schrijft; wit is wat PostCraft teruggeeft. */
+.briefje { background: var(--briefje); padding: 1.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%); position: relative; }
+.briefje::after { content: ""; position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; background: var(--briefje-rand); }
+.briefje .klein { color: #4b4a2c; }
+.briefje :focus-visible { outline-color: var(--inkt); }
+.bericht { background: var(--wit); border: 1px solid var(--lijn); padding: 1.25rem 1.5rem; }
+.posttekst { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 65ch; }
+.posttekst[aria-busy="true"] { opacity: .5; }
+.keuzes { display: flex; flex-wrap: wrap; gap: .4rem; }
+.keuzes button { background: transparent; color: var(--inkt); padding: .35rem .8rem; border-width: 1.5px; font-weight: 500; }
+.keuzes button[aria-pressed="true"] { background: var(--inkt); color: var(--wit); }
+
+.landing { max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(3.5rem, 8vw, 6.5rem); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.hero-tekst { display: grid; gap: 1.25rem; justify-items: start; padding-top: clamp(0rem, 3vw, 2.5rem); }
+.hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.04; letter-spacing: -.03em; }
+.hero-tekst > p:not(.klein) { font-size: 1.2rem; max-width: 42ch; }
+.hero-tekst .klein { margin-top: -.6rem; }
+.demo .briefje { width: min(88%, 430px); margin-bottom: -1.75rem; z-index: 1; padding-bottom: 1.75rem; }
+.demo .briefje p { font: 500 1.6rem/1.15 Caveat, cursive; margin-top: .3rem; }
+.demo .bericht { margin-left: 9%; padding-top: 3.25rem; min-height: 27rem; }
+.demo .posttekst { margin-top: 1.1rem; }
+.demo figcaption { text-align: right; margin-top: .4rem; }
+.feiten { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+.feiten dl > div { padding: 1.1rem 0; border-top: 1px solid var(--lijn); }
+.feiten dl > div:first-child { border-top: 0; padding-top: 0; }
+.feiten dt { font-weight: 700; font-size: 1.2rem; } .feiten dd { max-width: 60ch; }
+.prijzen { display: grid; gap: 1.25rem; }
+.prijzen ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); background: var(--wit); border: 1px solid var(--lijn); }
+.prijzen li { padding: 1.5rem; display: grid; gap: .4rem; justify-items: start; border-left: 1px solid var(--lijn); margin-left: -1px; }
+.prijzen li b { font-size: 2rem; letter-spacing: -.02em; } .prijzen li :last-child { margin-top: .7rem; }
+
+.login { max-width: 460px; margin: clamp(0rem, 6vh, 4rem) auto; padding: 2rem; }
+.login, .login form { display: grid; gap: 1rem; } .login form button { margin-right: 40px; }
+.werkblad { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; align-items: start; }
+.werkblad form.briefje { display: grid; gap: 1rem; padding-bottom: 2.25rem; }
+.werkblad textarea { background: rgb(255 255 255 / .45); border-color: #8f7a1e; font: 500 1.55rem/1.25 Caveat, cursive; resize: vertical; }
+.werkblad ::placeholder { color: #5a5226; }
+.werkblad legend { font-weight: 600; margin-bottom: .4rem; padding: 0; }
+.rij { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end; } .rij label { font-weight: 600; display: grid; gap: .3rem; } .rij select { font-weight: 400; }
+.resultaat { display: grid; gap: 1.25rem; }
+.leeg { border: 2px dashed #b4bdd6; padding: 3rem 1.5rem; text-align: center; color: var(--zacht); display: grid; gap: 1rem; justify-items: center; }
+.bericht > header { display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem; } .bericht > header button { margin-left: auto; }
+.herschrijf { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--lijn); } .herschrijf label { font-weight: 600; }
+.herschrijf > div { display: flex; gap: .5rem; margin-top: .3rem; }
+.bericht > footer { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin-top: .5rem; } .bericht > footer > :nth-child(2) { margin-left: auto; }
+.versie { border-top: 1px solid var(--lijn); padding: 1rem 0 .5rem; margin-top: .5rem; }
+
+.smal { max-width: 820px; margin: 0 auto; display: grid; gap: 1.5rem; }
+.lijst > li { border-top: 1px solid var(--lijn); }
+.regel, button.regel { width: 100%; background: none; color: inherit; border: 0; border-radius: 0; font-weight: 400; display: grid; grid-template-columns: 7.5rem 5.5rem 1fr; justify-content: start; text-align: start; gap: .75rem; padding: .9rem .25rem; }
+.regel:hover { background: var(--wit); }
+.begin { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.regel[aria-expanded="true"] .begin { visibility: hidden; }
+.mini { padding: 1rem 1.25rem; } .lijst .bericht { margin-bottom: 1.5rem; }
+.huidig { background: var(--wit); border: 1px solid var(--lijn); padding: 1.5rem; display: grid; gap: .5rem; justify-items: start; }
+progress { width: 100%; height: 12px; appearance: none; border: 0; background: var(--lijn); } progress::-webkit-progress-bar { background: var(--lijn); } progress::-webkit-progress-value { background: var(--blauw); } progress::-moz-progress-bar { background: var(--blauw); }
+.melding { background: var(--wit); border-left: 5px solid var(--blauw); padding: 1rem; }
+.vlak { text-align: center; padding: 3rem; }
+
+@media (max-width: 860px) {
+  .hero, .werkblad, .feiten { grid-template-columns: minmax(0, 1fr); }
+  .demo .bericht { margin-left: 0; min-height: 0; }
+  .kop { flex-wrap: wrap; } .kop nav { order: 3; width: 100%; justify-content: space-between; }
+}
+@media (max-width: 520px) {
+  .rij { grid-template-columns: 1fr; }
+  .regel, button.regel { grid-template-columns: auto 1fr; } .begin { grid-column: 1 / -1; }
+  .herschrijf > div { flex-direction: column; }
+}

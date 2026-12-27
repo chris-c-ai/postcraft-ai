@@ -1,5 +1,8 @@
-node_modules/
-.env.local
+node_modules
+dist
 .env
-.vercel/
-*.log
+.env.local
+supabase/.temp
+.netlify
+*.tsbuildinfo
+deno.lock
