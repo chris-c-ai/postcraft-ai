@@ -9,6 +9,6 @@ Zie `CLAUDE.md` voor de opbouw en de werkregels.
 3. Stripe: prijzen voor Pro (€ 19) en Agency (€ 49) per maand, klantenportaal aan, en een webhook naar
    `https://<ref>.supabase.co/functions/v1/pc-stripe-webhook` met `checkout.session.completed` en `customer.subscription.created`, `.updated`, `.deleted`.
 4. Secrets invullen (zie `.env.example`) en de vier functies plaatsen. Alleen `pc-stripe-webhook` zonder JWT-controle.
-5. Netlify: koppelen aan deze repository, `VITE_SUPABASE_URL` en `VITE_SUPABASE_ANON_KEY` invullen.
+5. Netlify: koppelen aan deze repository. De publieke Supabase-gegevens staan in `.env.production`.
 6. Testen in de testmodus van Stripe, daarna pas echte sleutels en het domein.
 7. Voorwaarden en privacyverklaring toevoegen voor de lancering.
